@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Kontrol Suhu - SMK</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Dashboard Kontrol Suhu</h1>
+      <p class="subtitle">Mata Pelajaran: Pemrograman Web (Front-End) — Simulasi sensor suhu</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div>
+          <label for="interval">Interval pembaruan (ms):</label>
+          <input id="interval" type="number" value="1000" min="200" step="100" />
+        </div>
+        <div>
+          <button id="startBtn">Mulai</button>
+          <button id="stopBtn" disabled>Berhenti</button>
+        </div>
+      </section>
+
+      <section class="status-panel">
+        <div class="card">
+          <h2>Suhu Sekarang</h2>
+          <div class="reading">
+            <div id="tempValue" class="temp">-- °C</div>
+            <div id="statusBadge" class="badge">--</div>
+          </div>
+          <p id="lastUpdated" class="muted">Belum ada pembaruan</p>
+        </div>
+
+        <div class="card">
+          <h2>Riwayat Suhu (Terbaru)</h2>
+          <canvas id="chart" width="600" height="200"></canvas>
+          <p class="muted small">Menampilkan nilai acak sebagai simulasi sensor.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Template sederhana untuk praktik pembelajaran — dibuat untuk guru SMK.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
